@@ -4,7 +4,7 @@ This study compares XGBoost, an LSTM, and a small Transformer on the same alloca
 
 ## Walk-forward results
 
-The recorded run uses one seeded synthetic market, three folds, 48 rebalances, and 240 out-of-sample trading days. Training samples whose five-day labels overlap the test boundary are excluded. All strategies rebalance on the same dates and pay 5 basis points per dollar traded.
+The recorded run uses one seeded synthetic market, three folds, 48 rebalances, and 240 out-of-sample trading days. Training samples whose five-day labels overlap the test boundary are excluded. All strategies rebalance on the same dates and pay 5 basis points (0.05%) per dollar traded. The CVaR label refers to conditional value at risk, the modeled tail-loss measure used in allocation.
 
 | Strategy | Net return | Annualized net Sharpe | Max drawdown |
 | --- | ---: | ---: | ---: |
