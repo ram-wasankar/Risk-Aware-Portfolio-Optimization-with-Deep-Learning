@@ -53,6 +53,11 @@ class ResearchTests(unittest.TestCase):
         self.assertAlmostEqual(empirical_cvar([1, 2, 3, 4], .5), 3.5)
         self.assertAlmostEqual(empirical_cvar([1, 2, 3, 4], .95), 4.)
 
+    def test_cvar_rejects_invalid_losses(self):
+        for losses in ([], [np.nan], [[1, 2]], [np.inf]):
+            with self.subTest(losses=losses), self.assertRaises(ValueError):
+                empirical_cvar(losses)
+
     def test_scenario_means_and_volatility_match_forecasts(self):
         history = np.random.default_rng(2).normal(size=(40, 6))
         mu, vol = np.arange(6)*.001, np.linspace(.01, .03, 6)
