@@ -31,7 +31,7 @@ Testing uses sixteen non-overlapping five-day holdings per fold: 48 rebalances a
 
 For each rebalance, take up to 200 already-observed daily returns and form non-overlapping five-day block scenarios. Standardize each asset column, then rescale it to the forecast volatility and recenter it at the forecast mean. This preserves historical scenario dependence approximately; it does not model new tail events or stochastic correlation changes.
 
-With scenario losses `L_s = -r_s @ w`, CVaR uses the convex representation:
+With scenario losses `L_s = -r_s @ w` (positive values indicate losses), CVaR uses the convex representation:
 
 ```text
 CVaR_95(w) = eta + sum(max(L_s - eta, 0)) / (0.05 * scenario_count)
