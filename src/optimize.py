@@ -4,8 +4,13 @@ import numpy as np
 
 def historical_blocks(returns, day, horizon=5):
     history = returns[max(0, day-199):day+1]
-    history = history[-(len(history)//horizon)*horizon:]
-    return np.prod(1+history.reshape(-1, horizon, 6), axis=1)-1
+    if horizon <= 0:
+        raise ValueError("Horizon must be positive")
+    complete = len(history) // horizon
+    if complete == 0:
+        return np.empty((0, returns.shape[1]))
+    history = history[-complete*horizon:]
+    return np.prod(1+history.reshape(-1, horizon, returns.shape[1]), axis=1)-1
 
 
 def scenarios(history, mean, volatility):
