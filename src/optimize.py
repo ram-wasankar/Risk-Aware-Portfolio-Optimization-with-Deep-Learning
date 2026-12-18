@@ -20,8 +20,8 @@ def scenarios(history, mean, volatility):
 
 def empirical_cvar(losses, alpha=.95):
     losses = np.asarray(losses, dtype=float)
-    if len(losses)==0 or not 0 < alpha < 1:
-        raise ValueError("Nonempty losses and alpha in (0,1) required")
+    if losses.ndim != 1 or losses.size == 0 or not np.isfinite(losses).all() or not 0 < alpha < 1:
+        raise ValueError("Finite one-dimensional losses and alpha in (0,1) required")
     # Discrete Rockafellar-Uryasev objective; exact for non-integral tail counts too.
     return min(float(z+np.maximum(losses-z, 0).mean()/(1-alpha)) for z in losses)
 
