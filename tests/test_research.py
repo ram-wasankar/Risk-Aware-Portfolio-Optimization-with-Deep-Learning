@@ -6,7 +6,7 @@ import torch
 
 from src.data import FOLDS, HORIZON, features, market, samples, training_mask
 from src.models import SequenceModel
-from src.optimize import empirical_cvar, hold, optimize, performance, scenarios
+from src.optimize import empirical_cvar, historical_blocks, hold, optimize, performance, scenarios
 
 
 class ResearchTests(unittest.TestCase):
@@ -42,6 +42,12 @@ class ResearchTests(unittest.TestCase):
             out = SequenceModel(kind)(torch.zeros(4, 12, 9))
             self.assertEqual(tuple(out.shape), (4, 2))
             self.assertTrue(torch.isfinite(out).all())
+
+    def test_incomplete_historical_blocks_are_empty(self):
+        returns = np.zeros((4, 6))
+        self.assertEqual(historical_blocks(returns, 3).shape, (0, 6))
+        with self.assertRaises(ValueError):
+            historical_blocks(returns, 3, horizon=0)
 
     def test_cvar_discrete_tail(self):
         self.assertAlmostEqual(empirical_cvar([1, 2, 3, 4], .5), 3.5)
