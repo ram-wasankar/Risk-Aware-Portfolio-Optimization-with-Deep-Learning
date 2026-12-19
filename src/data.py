@@ -45,6 +45,7 @@ def samples(frame, returns):
     x, y, days, assets = [], [], [], []
     for day in range(20+LOOKBACK-1, len(returns)-HORIZON):
         for asset in range(6):
+            # Features end on the rebalance day. Target returns start the next day.
             seq = values[day-LOOKBACK+1:day+1, asset]
             identity = np.tile(np.eye(6)[asset], (LOOKBACK, 1))
             future = returns[day+1:day+1+HORIZON, asset]
