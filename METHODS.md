@@ -18,7 +18,7 @@ Targets are the next five-day compounded return and next five-day realized daily
 
 Each model is refitted once per fold using an expanding prefix. Training samples satisfy `feature_day + 5 < test_start`, purging overlapping labels at the boundary. Feature standardization is fitted on training samples only. Later folds may learn from outcomes of earlier folds once those outcomes are historical. There is no future training block, so a post-test embargo is unnecessary here.
 
-Testing uses sixteen non-overlapping five-day holdings per fold: 48 rebalances and 240 daily returns. Daily training labels overlap; this is useful for fitting but does not create independent training observations. No shuffled cross-validation, early stopping, hyperparameter search, test-set model selection, or confidence intervals for strategy superiority are claimed.
+Testing uses sixteen non-overlapping five-day holdings per fold, for 48 rebalances and 240 daily returns. In the first fold, feature day 260 produces the holding returns for days 261–265. The next rebalance uses feature day 265. Daily training labels overlap; this is useful for fitting but does not create independent training observations. No shuffled cross-validation, early stopping, hyperparameter search, test-set model selection, or confidence intervals for strategy superiority are claimed.
 
 ## Forecasting
 
