@@ -9,6 +9,7 @@ def historical_blocks(returns, day, horizon=5):
     complete = len(history) // horizon
     if complete == 0:
         return np.empty((0, returns.shape[1]))
+    # Discard the partial block at the start so the newest return stays in scope.
     history = history[-complete*horizon:]
     return np.prod(1+history.reshape(-1, horizon, returns.shape[1]), axis=1)-1
 
