@@ -28,6 +28,7 @@ class SequenceModel(nn.Module):
 
 
 def fit_predict(kind, x_train, y_train, x_test, seed, epochs=18):
+    # Pool samples and timesteps to fit one scale per feature on training data.
     mean, std = x_train.mean(axis=(0, 1)), x_train.std(axis=(0, 1))
     std = np.maximum(std, 1e-6)
     train, test = (x_train-mean)/std, (x_test-mean)/std
