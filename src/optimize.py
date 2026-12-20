@@ -32,8 +32,13 @@ def optimize(mean, simulated, previous, cost_bps=5, cvar_limit=.06, turnover_lim
     loss = -simulated @ w
     cvar = eta+cp.sum(cp.pos(loss-eta))/(len(simulated)*.05)
     turnover = cp.norm1(w-previous)
-    constraints = [cp.sum(w)==1, w>=0, w<=.35, cp.sum(w[:3])<=.65,
-                   cp.sum(w[3:5])<=.65]
+    constraints = [
+        cp.sum(w) == 1,
+        w >= 0,
+        w <= .35,  # Single-asset cap
+        cp.sum(w[:3]) <= .65,  # Equity group
+        cp.sum(w[3:5]) <= .65,  # Bond group
+    ]
     if turnover_limit is not None:
         constraints.append(turnover<=turnover_limit)
     if cvar_limit is not None:
