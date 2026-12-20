@@ -53,6 +53,8 @@ All strategies begin from equal weights without initial funding costs. Targets a
 
 The baseline rebalances to equal weights on the same dates and pays the same cost convention. Net Sharpe is daily mean / sample standard deviation ×sqrt(252), with zero risk-free rate. Drawdown uses a wealth series beginning at 1, so an initial loss counts. Results cover 240 daily test observations; annualization does not make this a multi-year track record.
 
+In [daily returns](results/daily_returns.csv), `test_day` is a zero-based index through the 240 holding-day observations for each strategy. In the [forecasts](results/forecasts.csv) and [weight traces](results/weights.json), `day` is the feature day on the synthetic market timeline. For example, the return at `test_day=0` follows the rebalance at `day=260`.
+
 ## Controls and tracking
 
 XGBoost ablations remove both CVaR terms, remove the turnover cap while retaining cost penalty, or flatten forecast volatility across assets. Mean forecasts remain frozen. Cost sensitivity reruns the XGBoost optimizer and execution ledger at 0, 5, and 20 bps. Higher costs can change holdings, so sensitivity is not required to be monotonic.
