@@ -28,10 +28,15 @@ def forecast(frame, returns):
     predictions, folds, errors = {name: {} for name in ["xgboost", "lstm", "transformer"]}, [], []
     for fold, (start, end) in enumerate(FOLDS):
         train = training_mask(days, start)
-        test = (days>=start)&(days<end)&((days-start)%HORIZON==0)
-        folds.append({"fold": fold, "train_rows": int(train.sum()), "max_train_feature_day": int(days[train].max()),
-                      "max_train_label_day": int(days[train].max()+HORIZON),
-                      "first_test_feature_day": start, "last_test_feature_day": end-HORIZON})
+        test = (days >= start) & (days < end) & ((days - start) % HORIZON == 0)
+        folds.append({
+            "fold": fold,
+            "train_rows": int(train.sum()),
+            "max_train_feature_day": int(days[train].max()),
+            "max_train_label_day": int(days[train].max() + HORIZON),
+            "first_test_feature_day": start,
+            "last_test_feature_day": end - HORIZON,
+        })
         for name in predictions:
             pred = fit_predict(name, x[train], y[train], x[test], SEED+fold)
             errors.append({"model": name, "fold": fold,
