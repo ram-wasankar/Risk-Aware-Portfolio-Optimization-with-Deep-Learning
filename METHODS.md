@@ -57,7 +57,15 @@ In [daily returns](results/daily_returns.csv), `test_day` is a zero-based index 
 
 ## Controls and tracking
 
-XGBoost ablations remove both CVaR terms, remove the turnover cap while retaining cost penalty, or flatten forecast volatility across assets. Mean forecasts remain frozen. Cost sensitivity reruns the XGBoost optimizer and execution ledger at 0, 5, and 20 bps. Higher costs can change holdings, so sensitivity is not required to be monotonic.
+All three XGBoost ablations use the same mean forecasts. The strategy names appear in [metrics.json](results/metrics.json).
+
+| Strategy | Change from the XGBoost baseline |
+| --- | --- |
+| `xgboost_no_cvar` | Remove the CVaR penalty and cap. |
+| `xgboost_no_turnover` | Remove the turnover cap and retain the trading-cost penalty. |
+| `xgboost_flat_vol` | Give every asset the mean forecast volatility across assets at that rebalance. |
+
+Cost sensitivity reruns the XGBoost optimizer and execution ledger at 0, 5, and 20 bps. Higher costs can change holdings, so sensitivity is not required to be monotonic.
 
 Stress tests apply three explicitly hypothetical six-asset shock vectors to each strategy's last rebalance target weights. They are static exposure checks, not new historical backtests or stress-adjusted Sharpe estimates. Exact vectors are in `src/run.py`.
 
