@@ -35,9 +35,16 @@ def fit_predict(kind, x_train, y_train, x_test, seed, epochs=18):
     if kind == "xgboost":
         predictions = []
         for target in range(2):
-            model = XGBRegressor(n_estimators=80, max_depth=3, learning_rate=.05,
-                                 objective="reg:squarederror", n_jobs=1, random_state=seed,
-                                 tree_method="hist", reg_lambda=5)
+            model = XGBRegressor(
+                n_estimators=80,
+                max_depth=3,
+                learning_rate=.05,
+                objective="reg:squarederror",
+                n_jobs=1,
+                random_state=seed,
+                tree_method="hist",
+                reg_lambda=5,
+            )
             model.fit(train.reshape(len(train), -1), y_train[:, target])
             predictions.append(model.predict(test.reshape(len(test), -1)))
         prediction = np.column_stack(predictions)
