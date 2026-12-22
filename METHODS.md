@@ -67,7 +67,7 @@ All three XGBoost ablations use the same mean forecasts. The strategy names appe
 
 Cost sensitivity reruns the XGBoost optimizer and execution ledger at 0, 5, and 20 bps. Higher costs can change holdings, so sensitivity is not required to be monotonic.
 
-Stress tests apply three explicitly hypothetical six-asset shock vectors to each strategy's last rebalance target weights. They are static exposure checks, not new historical backtests or stress-adjusted Sharpe estimates. Exact vectors are in `src/run.py`.
+Stress tests apply three explicitly hypothetical six-asset shock vectors to each strategy's last rebalance target weights. They are static exposure checks, not new historical backtests or stress-adjusted Sharpe estimates. Each stress result in [metrics.json](results/metrics.json) is a decimal portfolio return calculated by weighting the asset shocks by the final targets. The vectors in [src/run.py](src/run.py) list shocks in the order growth, value, international, treasury, credit, and gold.
 
 MLflow stores a parent study run and seven strategy runs, parameters, metrics, and result artifacts. The compact setup uses MLflow's explicitly enabled local file store with `mlflow-skinny`; tracking files remain local. Run IDs and metric exports are checked in. Model binaries are not stored. Reruns create new run IDs; seeds and input digest identify the deterministic data, while numeric outputs may vary slightly across dependency or solver versions.
 
