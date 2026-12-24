@@ -18,7 +18,12 @@ class ResearchTests(unittest.TestCase):
 
     def test_future_changes_cannot_change_past_features(self):
         frame, _ = market()
-        changed = frame.with_columns(pl.when(pl.col("day")>200).then(pl.lit(.99)).otherwise(pl.col("return")).alias("return"))
+        changed = frame.with_columns(
+            pl.when(pl.col("day") > 200)
+            .then(pl.lit(.99))
+            .otherwise(pl.col("return"))
+            .alias("return")
+        )
         a, b = features(frame), features(changed)
         self.assertTrue(a.filter(pl.col("day")<=200).equals(b.filter(pl.col("day")<=200)))
 
