@@ -29,7 +29,7 @@ Testing uses sixteen non-overlapping five-day holdings per fold, for 48 rebalanc
 
 ## Constrained allocation
 
-For each rebalance, take up to 200 already-observed daily returns and form non-overlapping five-day block scenarios. Standardize each asset column, then rescale it to the forecast volatility and recenter it at the forecast mean. This preserves historical scenario dependence approximately; it does not model new tail events or stochastic correlation changes.
+For each rebalance, take up to 200 daily returns through the feature day and form non-overlapping five-day block scenarios. Drop any partial block from the start of the window so the latest return is included in the last complete block. Standardize each asset column, then rescale it to the forecast volatility and recenter it at the forecast mean. This preserves historical scenario dependence approximately; it does not model new tail events or stochastic correlation changes.
 
 With scenario losses `L_s = -r_s @ w` (positive values indicate losses), CVaR uses the convex representation:
 
