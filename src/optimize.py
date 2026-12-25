@@ -64,6 +64,7 @@ def hold(weights, daily_returns, fee=0):
     net = []
     for index, asset_returns in enumerate(daily_returns):
         gross = float(current @ asset_returns)
+        # Deduct the rebalance fee from wealth before the first day's return.
         net.append((1+gross)*(1-fee if index==0 else 1)-1)
         current = current*(1+asset_returns)/(1+gross)
     return np.array(net), current
