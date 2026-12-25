@@ -34,9 +34,12 @@ For each rebalance, take up to 200 daily returns through the feature day and for
 With scenario losses `L_s = -r_s @ w` (positive values indicate losses), CVaR uses the convex representation:
 
 ```text
-CVaR_95(w) = eta + sum(max(L_s - eta, 0)) / (0.05 * scenario_count)
-maximize forecast_mean @ w - 0.6 * CVaR_95(w) - cost_rate * norm1(w - previous)
+tail_loss(w, eta) = eta + sum(max(L_s - eta, 0)) / (0.05 * scenario_count)
+CVaR_95(w) = min_eta tail_loss(w, eta)
+maximize forecast_mean @ w - 0.6 * tail_loss(w, eta) - cost_rate * norm1(w - previous)
 ```
+
+The solver optimizes weights and the loss threshold `eta` together. The 6% cap applies to the same tail-loss expression used in the objective.
 
 CVXPY solves with CLARABEL under these constraints:
 
