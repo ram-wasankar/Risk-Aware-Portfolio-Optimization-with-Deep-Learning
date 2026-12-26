@@ -2,7 +2,7 @@
 
 ## Data and information timing
 
-The study generates 505 daily observations for six fictional assets: growth, value, international, treasury, credit, and gold. Returns share a market factor, have asset-specific noise, mild mean reversion, fixed drifts, and two predeclared volatility regimes. This is a controlled synthetic market, not historical asset-price data. The generator is fixed at seed 20261110; it is not selected to favor a model.
+The study generates 505 daily observations for six fictional assets: growth, value, international, treasury, credit, and gold. Dates advance on weekdays from January 2, 2024, without an exchange holiday calendar. Returns share a market factor, have asset-specific noise, mild mean reversion, fixed drifts, and two predeclared volatility regimes. This is a controlled synthetic market, not historical asset-price data. The generator is fixed at seed 20261110; it is not selected to favor a model.
 
 Polars computes trailing five-day mean returns and twenty-day sample volatility within each asset. Each model receives twelve trailing observations of those features plus asset identity. Features through day t are available before trading; portfolios are assumed executable at that day's close and earn returns starting t+1. This idealized execution assumption excludes latency and market impact.
 
