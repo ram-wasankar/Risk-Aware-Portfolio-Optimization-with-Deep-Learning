@@ -25,8 +25,14 @@ def market(seed=SEED, days=505):
     for day in range(1, days):
         returns[day] -= .10*returns[day-1]
     dates = np.busday_offset(np.datetime64("2024-01-02"), np.arange(days)).astype(str)
-    frame = pl.DataFrame({"day": np.repeat(np.arange(days), 6), "date": np.repeat(dates, 6),
-                          "asset": np.tile(ASSETS, days), "return": returns.reshape(-1)})
+    frame = pl.DataFrame(
+        {
+            "day": np.repeat(np.arange(days), 6),
+            "date": np.repeat(dates, 6),
+            "asset": np.tile(ASSETS, days),
+            "return": returns.reshape(-1),
+        }
+    )
     return frame, returns
 
 
