@@ -47,8 +47,10 @@ def main():
     fig.tight_layout(rect=[0, 0, 1, .82], w_pad=2)
     fig.savefig("results/overview.svg", bbox_inches="tight", metadata={"Date": None})
     plt.close(fig)
-    rows = ["| Strategy | Net return | Net Sharpe | Max drawdown | Mean L1 turnover | Fallbacks |",
-            "| --- | ---: | ---: | ---: | ---: | ---: |"]
+    rows = [
+        "| Strategy | Net return | Net Sharpe | Max drawdown | Mean L1 turnover | Fallbacks |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
     for name, r in m["strategies"].items():
         rows.append(f"| {name} | {r['net_return']:.2%} | {r['annualized_sharpe']:.3f} | {r['max_drawdown']:.2%} | {r['mean_l1_turnover']:.2%} | {r['solver_fallbacks']} |")
     body = "\n".join(["# Recorded study results", "",
