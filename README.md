@@ -15,6 +15,8 @@ The recorded run uses one seeded synthetic market, three folds, 48 rebalances, a
 
 The Transformer led on net Sharpe for this run. With XGBoost forecasts held fixed, removing the CVaR terms increased maximum drawdown from 3.01% to 5.62%. Raising trading costs from 0 to 20 basis points reduced XGBoost net Sharpe from 0.912 to 0.574. The [results](results/RESULTS.md) report the full ablations and cost assumptions. Comparisons across markets or seeds would require additional runs.
 
+To compare model performance, use the three CVaR rows. Comparing any of them with equal weight changes both the forecast input and the allocation rule.
+
 ## Run it
 
 The recorded run used Python 3.12 and CPU PyTorch. From the repository root:
