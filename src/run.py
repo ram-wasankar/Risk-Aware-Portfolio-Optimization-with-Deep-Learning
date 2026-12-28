@@ -87,7 +87,15 @@ def main():
     mlflow.set_experiment("risk-aware-portfolio-synthetic")
     frame, returns = market()
     predictions, folds, errors = forecast(frame, returns)
-    names = ["equal_weight", "xgboost", "lstm", "transformer", "xgboost_no_cvar", "xgboost_no_turnover", "xgboost_flat_vol"]
+    names = [
+        "equal_weight",
+        "xgboost",
+        "lstm",
+        "transformer",
+        "xgboost_no_cvar",
+        "xgboost_no_turnover",
+        "xgboost_flat_vol",
+    ]
     report = {"data": "synthetic six-asset market; no downloaded prices", "seed": SEED,
               "input_sha256": digest(returns), "daily_test_observations": 240,
               "folds": folds, "forecast_errors": errors, "strategies": {}, "cost_sensitivity": {},
