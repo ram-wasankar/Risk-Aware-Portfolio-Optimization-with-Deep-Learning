@@ -20,6 +20,8 @@ The Transformer led on net Sharpe for this run. With XGBoost forecasts held fixe
 The recorded run used Python 3.12 and CPU PyTorch. From the repository root:
 
 ```sh
+python -m venv .venv
+. .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m src.run
 python -m src.report
