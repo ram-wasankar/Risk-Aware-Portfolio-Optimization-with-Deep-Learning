@@ -41,7 +41,16 @@ python -m src.report
 python -m unittest discover -s tests -v
 ```
 
-`src.run` saves metrics, forecasts, and weights under `results/` and writes local MLflow records to `mlruns/`. To render the report from existing artifacts, run `python -m src.report` after installing the dependencies. It reads `results/metrics.json` and `results/daily_returns.csv` and rewrites `results/overview.svg` and `results/RESULTS.md`.
+`src.run` saves metrics, forecasts, and weights under `results/` and writes local MLflow records to `mlruns/`.
+
+### Refresh only the report
+
+After installing dependencies, run `python -m src.report` to skip model training.
+
+- Reads `results/metrics.json` and `results/daily_returns.csv`
+- Rewrites `results/overview.svg` and `results/RESULTS.md`
+
+### Reference files
 
 - [Methods](METHODS.md) covers feature timing, train/test boundaries, and execution accounting.
 - [Optimizer](src/optimize.py) shows the objective and constraints.
