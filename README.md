@@ -25,14 +25,23 @@ The recorded run used Python 3.12 and CPU PyTorch. From the repository root:
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
+```
+
+To check the recorded returns, constraints, and tracking records before regenerating any files:
+
+```sh
+python -m unittest discover -s tests -p 'test_artifacts.py' -v
+```
+
+### Reproduce the full run
+
+```sh
 python -m src.run
 python -m src.report
 python -m unittest discover -s tests -v
 ```
 
 `src.run` saves metrics, forecasts, and weights under `results/` and writes local MLflow records to `mlruns/`. To render the report from existing artifacts, run `python -m src.report` after installing the dependencies. It reads `results/metrics.json` and `results/daily_returns.csv` and rewrites `results/overview.svg` and `results/RESULTS.md`.
-
-To verify the saved returns, portfolio constraints, and tracking records from the checked-in artifacts, run `python -m unittest discover -s tests -p 'test_artifacts.py' -v` after installing the dependencies.
 
 - [Methods](METHODS.md) covers feature timing, train/test boundaries, and execution accounting.
 - [Optimizer](src/optimize.py) shows the objective and constraints.
