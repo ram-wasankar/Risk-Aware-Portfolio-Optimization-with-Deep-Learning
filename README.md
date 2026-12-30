@@ -35,6 +35,8 @@ python -m unittest discover -s tests -p 'test_artifacts.py' -v
 
 ### Reproduce the full run
 
+To compare runs, save a copy of `results/` and any existing `mlruns/` directory before starting training.
+
 ```sh
 python -m src.run
 python -m src.report
