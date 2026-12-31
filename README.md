@@ -27,6 +27,8 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
+### Verify the recorded artifacts
+
 To check the recorded returns, constraints, and tracking records before regenerating any files:
 
 ```sh
