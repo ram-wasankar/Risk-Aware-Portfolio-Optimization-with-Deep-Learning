@@ -49,6 +49,8 @@ python -m unittest discover -s tests -v
 
 ### Refresh only the report
 
+Copy any edited `results/RESULTS.md` or `results/overview.svg` files elsewhere before refreshing.
+
 After installing dependencies, run `python -m src.report` to skip model training.
 
 - Reads `results/metrics.json` and `results/daily_returns.csv`
