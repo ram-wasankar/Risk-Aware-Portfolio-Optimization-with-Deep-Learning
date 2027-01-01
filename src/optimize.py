@@ -66,6 +66,7 @@ def hold(weights, daily_returns, fee=0):
         gross = float(current @ asset_returns)
         # Deduct the rebalance fee from wealth before the first day's return.
         net.append((1+gross)*(1-fee if index==0 else 1)-1)
+        # Carry drifted weights into the next day without rebalancing.
         current = current*(1+asset_returns)/(1+gross)
     return np.array(net), current
 
