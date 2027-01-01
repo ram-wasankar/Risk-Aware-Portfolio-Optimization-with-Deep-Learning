@@ -56,6 +56,7 @@ def samples(frame, returns):
             identity = np.tile(np.eye(6)[asset], (LOOKBACK, 1))
             future = returns[day+1:day+1+HORIZON, asset]
             x.append(np.column_stack([seq, identity]))
+            # Targets are horizon return and scaled volatility, both in percentage points.
             y.append([(np.prod(1+future)-1)*100, np.std(future, ddof=1)*np.sqrt(HORIZON)*100])
             days.append(day)
             assets.append(asset)
